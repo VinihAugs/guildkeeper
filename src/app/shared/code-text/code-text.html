@@ -1,0 +1,11 @@
+<span class="code-text">
+  @for (t of tokens(); track $index) {
+    @if (t.kind === 'code') {
+      <span class="tech-inline">{{ t.value }}</span>
+    } @else {
+      <span>{{ t.value }}</span>
+    }
+  }
+</span>
+
+

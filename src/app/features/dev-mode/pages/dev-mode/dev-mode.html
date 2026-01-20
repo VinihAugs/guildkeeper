@@ -1,0 +1,61 @@
+<section class="animate-fadeIn">
+  <header class="page-header">
+    <div>
+      <div class="page-kicker">Dev Mode</div>
+      <h2 class="page-title fantasy-font">Bastidores</h2>
+      <p class="page-subtitle">Decisões técnicas explicadas sem precisar ler o código cru.</p>
+    </div>
+
+    <a mat-stroked-button class="back-btn" routerLink="/">
+      <span class="material-icons">arrow_back</span>
+      Voltar
+    </a>
+  </header>
+
+  <div class="glass-card page-card rounded-2xl p-4 md:p-6 border border-amber-500/10">
+    <mat-tab-group
+      class="page-tabs"
+      [selectedIndex]="selectedIndex()"
+      (selectedIndexChange)="selectedIndex.set($event)"
+      animationDuration="200ms"
+    >
+      @for (c of categories; track c.id) {
+        <mat-tab>
+          <ng-template mat-tab-label>
+            <span class="tab-label">
+              <span class="material-icons tab-icon">{{ c.icon }}</span>
+              <span class="tab-text">{{ c.label }}</span>
+            </span>
+          </ng-template>
+
+          <section class="page-body">
+            @for (t of c.topics; track t.title) {
+              <article class="topic-card glass-card">
+                <h3 class="topic-title">{{ t.title }}</h3>
+
+                <div class="topic-grid">
+                  <div class="topic-block">
+                    <div class="topic-label">O Desafio</div>
+                    <app-code-text [text]="t.challenge" />
+                  </div>
+
+                  <div class="topic-block">
+                    <div class="topic-label">A Solução</div>
+                    <app-code-text [text]="t.solution" />
+                  </div>
+
+                  <div class="topic-block topic-block--full">
+                    <div class="topic-label">Trade-offs (O Pulo do Gato)</div>
+                    <app-code-text [text]="t.tradeoffs" />
+                  </div>
+                </div>
+              </article>
+            }
+          </section>
+        </mat-tab>
+      }
+    </mat-tab-group>
+  </div>
+</section>
+
+

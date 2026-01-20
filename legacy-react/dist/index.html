@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GuildKeeper ERP</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=MedievalSharp&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #0f172a;
+      --accent: #f59e0b;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #020617;
+      color: #f8fafc;
+      overflow: hidden;
+      margin: 0;
+    }
+    .fantasy-font {
+      font-family: 'MedievalSharp', cursive;
+    }
+
+    /* Camada de Textura de Papel/Couro */
+    .bg-texture {
+      position: fixed;
+      inset: 0;
+      opacity: 0.15;
+      background-image: url("https://www.transparenttextures.com/patterns/dark-leather.png");
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Grade Tática de Mapa */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image: 
+        radial-gradient(circle at 2px 2px, rgba(245, 158, 11, 0.05) 1px, transparent 0);
+      background-size: 40px 40px;
+      mask-image: radial-gradient(circle at center, black, transparent 80%);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Névoa de Guerra Animada */
+    .fog-layer {
+      position: fixed;
+      inset: -50%;
+      background: radial-gradient(circle at 50% 50%, rgba(30, 41, 59, 0.3) 0%, transparent 60%);
+      filter: blur(80px);
+      animation: drift 20s infinite alternate ease-in-out;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes drift {
+      from { transform: translate(-5%, -5%) rotate(0deg); }
+      to { transform: translate(5%, 5%) rotate(5deg); }
+    }
+
+    /* Brasas mais brilhantes */
+    .ember {
+      position: fixed;
+      width: 3px;
+      height: 3px;
+      background: #fbbf24;
+      border-radius: 50%;
+      pointer-events: none;
+      opacity: 0;
+      filter: blur(1px) drop-shadow(0 0 5px #f59e0b);
+      animation: rise 12s infinite linear;
+      z-index: 5;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(110vh) translateX(0); opacity: 0; }
+      10% { opacity: 0.8; }
+      90% { opacity: 0.4; }
+      100% { transform: translateY(-10vh) translateX(100px); opacity: 0; }
+    }
+
+    /* Glassmorphism utility */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 158, 11, 0.1);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+    }
+  </style>
+
+<script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.12.0",
+    "recharts": "https://esm.sh/recharts@^3.6.0"
+  }
+}
+</script>
+  <script type="module" crossorigin src="/assets/index-DNeiCZCX.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CJNqgpw7.css">
+</head>
+<body>
+  <div id="root"></div>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<section class="animate-fadeIn">
+  <div class="flex items-start justify-between gap-6">
+    <div>
+      <h2 class="text-3xl md:text-4xl font-bold fantasy-font text-amber-400 tracking-wide">Aventureiros</h2>
+      <p class="mt-2 text-slate-400">Gestão de membros da guilda: filtros, ordenação e paginação.</p>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <button
+        mat-stroked-button
+        type="button"
+        (click)="reload()"
+        class="border-amber-500/30 text-amber-300"
+      >
+        <mat-icon>refresh</mat-icon>
+        Atualizar
+      </button>
+
+      <button mat-flat-button color="primary" type="button" (click)="openRecruit()">
+        <mat-icon>person_add</mat-icon>
+        Recrutar
+      </button>
+    </div>
+  </div>
+
+  <div class="mt-8 glass-card rounded-2xl p-6 border border-amber-500/10">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Buscar por nome</mat-label>
+        <input matInput (input)="setTextFilter($any($event.target).value)" placeholder="Ex: Aralen" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Classe</mat-label>
+        <mat-select (selectionChange)="setClassFilter($event.value)" [value]="classFilter()">
+          @for (c of classes; track c) {
+            <mat-option [value]="c">{{ c }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Status</mat-label>
+        <mat-select (selectionChange)="setStatusFilter($event.value)" [value]="statusFilter()">
+          @for (s of statuses; track s) {
+            <mat-option [value]="s">{{ s === 'Todos os Status' ? s : statusLabel($any(s)) }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="mt-4">
+      <div class="overflow-x-auto rounded-xl border border-slate-700/30 bg-slate-950/40">
+        <table mat-table [dataSource]="dataSource" matSort class="min-w-[900px] w-full">
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Aventureiro </th>
+            <td mat-cell *matCellDef="let row"> {{ row.name }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="class">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Classe </th>
+            <td mat-cell *matCellDef="let row"> {{ row.class }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="rank">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Patente </th>
+            <td mat-cell *matCellDef="let row"> {{ row.rank }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="level">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Nível </th>
+            <td mat-cell *matCellDef="let row"> {{ row.level }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Status </th>
+            <td mat-cell *matCellDef="let row"> {{ statusLabel(row.status) }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="joinedAt">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Entrada </th>
+            <td mat-cell *matCellDef="let row"> {{ row.joinedAt }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="goldEarned">
+            <th mat-header-cell *matHeaderCellDef mat-sort-header> Ouro </th>
+            <td mat-cell *matCellDef="let row"> {{ formatGold(row.goldEarned) }} </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef class="w-16"> </th>
+            <td mat-cell *matCellDef="let row" class="text-right">
+              <button mat-icon-button type="button" (click)="ban(row)" aria-label="Banir membro" title="Banir membro">
+                <mat-icon color="warn">person_remove</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </div>
+
+      <div class="mt-3 flex items-center justify-between gap-4">
+        <p class="text-sm text-slate-400">
+          @if (isLoading()) { Carregando... } @else { {{ dataSource.filteredData.length }} registros } 
+        </p>
+        <mat-paginator [pageSizeOptions]="[5,10,20]" [pageSize]="10" showFirstLastButtons></mat-paginator>
+      </div>
+    </div>
+  </div>
+</section>

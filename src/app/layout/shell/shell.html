@@ -1,0 +1,110 @@
+<div class="relative flex h-screen bg-[#020617] text-slate-200 overflow-hidden">
+  <!-- Camadas Ambientais -->
+  <div class="fog-layer"></div>
+  <div class="bg-texture"></div>
+  <div class="bg-grid"></div>
+
+  <!-- Iluminação de Canto (Vela/Magia) -->
+  <div class="fixed -top-40 -left-40 w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+  <div class="fixed -bottom-40 -right-40 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[100px] pointer-events-none z-0"></div>
+
+  <!-- Brasas Dinâmicas -->
+  @for (ember of embers(); track ember.id) {
+    <div
+      class="ember"
+      [style.left]="ember.left"
+      [style.width]="ember.size"
+      [style.height]="ember.size"
+      [style.animationDuration]="ember.duration"
+      [style.animationDelay]="ember.delay"
+    ></div>
+  }
+
+  <!-- Sidebar Temática -->
+  <aside
+    [class]="'relative z-30 ' + sidebarWidthClass() + ' transition-all duration-500 ease-in-out bg-slate-950/80 backdrop-blur-2xl border-r border-amber-900/20 flex flex-col shadow-[10px_0_40px_rgba(0,0,0,0.5)]'"
+  >
+    <div class="p-8 flex items-center justify-between">
+      @if (isSidebarOpen()) {
+        <h1 class="text-2xl font-bold fantasy-font text-amber-500 tracking-wider flex items-center drop-shadow-[0_0_12px_rgba(245,158,11,0.4)]">
+          GuildKeeper
+        </h1>
+      } @else {
+        <div class="w-full flex justify-center">
+          <span class="text-2xl font-bold fantasy-font text-amber-500">G</span>
+        </div>
+      }
+    </div>
+
+    @if (!isSidebarOpen()) {
+      <div class="p-6 flex justify-center border-b border-slate-800/20">
+        <button
+          type="button"
+          (click)="openSidebar()"
+          class="p-2 hover:bg-amber-500/10 rounded-lg text-amber-500 transition-all"
+          aria-label="Abrir menu"
+        >
+          <span class="material-icons">menu</span>
+        </button>
+      </div>
+    }
+
+    <nav class="flex-1 px-4 py-8 space-y-4">
+      @for (item of navItems; track item.path) {
+        <a
+          [routerLink]="item.path"
+          routerLinkActive="bg-amber-600/20 text-amber-400 border border-amber-500/30"
+          [routerLinkActiveOptions]="{ exact: !!item.exact }"
+          #rla="routerLinkActive"
+          class="flex items-center p-3 rounded-xl transition-all group relative overflow-hidden hover:bg-slate-800/40 text-slate-500 hover:text-slate-200"
+        >
+          @if (rla.isActive) {
+            <div class="absolute left-0 top-0 bottom-0 w-1 bg-amber-500"></div>
+          }
+
+          <span
+            class="material-icons"
+            [class.mr-3]="isSidebarOpen()"
+            [class.mx-auto]="!isSidebarOpen()"
+            [class.text-amber-500]="rla.isActive"
+          >{{ item.icon }}</span>
+
+          @if (isSidebarOpen()) {
+            <span class="font-bold tracking-tight text-sm uppercase">{{ item.name }}</span>
+          }
+        </a>
+      }
+    </nav>
+
+    <div class="p-6">
+      @if (isSidebarOpen()) {
+        <button
+          type="button"
+          (click)="toggleSidebar()"
+          class="w-full hidden md:flex items-center justify-center p-2 mb-4 rounded-lg bg-slate-800/30 hover:bg-slate-800/60 border border-slate-700/50 text-slate-400 transition-all"
+          aria-label="Fechar menu"
+        >
+          <span class="material-icons">close</span>
+        </button>
+      }
+
+      <button
+        type="button"
+        (click)="handleLogout()"
+        class="flex items-center w-full p-3 text-slate-500 hover:text-red-400 hover:bg-red-500/10 rounded-xl transition-all group"
+      >
+        <span class="material-icons" [class.mr-3]="isSidebarOpen()" [class.mx-auto]="!isSidebarOpen()">logout</span>
+        @if (isSidebarOpen()) {
+          <span class="font-bold">Sair</span>
+        }
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main Content Area -->
+  <main class="relative z-10 flex-1 overflow-y-auto bg-transparent scroll-smooth">
+    <div class="max-w-7xl mx-auto p-6 md:p-10 lg:p-14 pb-32">
+      <router-outlet />
+    </div>
+  </main>
+</div>

@@ -1,0 +1,24 @@
+{
+  "typescript.tsserver.exclude": [
+    "legacy-react/**",
+    "test/**",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.test.js",
+    "**/*.test.jsx"
+  ],
+  "javascript.tsserver.exclude": [
+    "legacy-react/**",
+    "test/**",
+    "**/*.test.ts",
+    "**/*.test.tsx",
+    "**/*.test.js",
+    "**/*.test.jsx"
+  ],
+  "files.watcherExclude": {
+    "**/legacy-react/**": true,
+    "**/test/**": true
+  }
+}
+
+

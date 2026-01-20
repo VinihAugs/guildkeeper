@@ -1,0 +1,79 @@
+<section class="animate-fadeIn">
+  <div class="flex items-start justify-between gap-6">
+    <div>
+      <h2 class="text-3xl md:text-4xl font-bold fantasy-font text-amber-400 tracking-wide">Quadro de Missões</h2>
+      <p class="mt-2 text-slate-400">Cadastre uma missão com validações síncronas e assíncronas.</p>
+    </div>
+  </div>
+
+  <div class="mt-8 glass-card rounded-2xl p-6 border border-amber-500/10">
+    <form [formGroup]="form" class="grid grid-cols-1 lg:grid-cols-2 gap-5" (ngSubmit)="submit()">
+      <mat-form-field appearance="outline" class="w-full lg:col-span-2">
+        <mat-label>Título</mat-label>
+        <input matInput formControlName="title" placeholder="Ex: Escolta até as Ruínas" />
+        <mat-hint>mín. 5 letras</mat-hint>
+
+        <div matSuffix class="flex items-center pr-2">
+          @if (isCheckingTitle) {
+            <mat-spinner diameter="16"></mat-spinner>
+          }
+        </div>
+
+        @if (titleCtrl.touched && titleCtrl.hasError('required')) {
+          <mat-error>O título é obrigatório.</mat-error>
+        }
+        @if (titleCtrl.touched && titleCtrl.hasError('minlength')) {
+          <mat-error>Título muito curto (mín. 5 letras).</mat-error>
+        }
+        @if (titleCtrl.touched && titleCtrl.hasError('titleTaken')) {
+          <mat-error>Já existe uma missão com esse título.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Dificuldade</mat-label>
+        <mat-select formControlName="difficulty">
+          @for (d of difficulties; track d) {
+            <mat-option [value]="d">{{ d }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Recompensa</mat-label>
+        <input matInput type="number" formControlName="reward" min="1" />
+        @if (form.controls.reward.touched && form.controls.reward.invalid) {
+          <mat-error>Recompensa deve ser positiva.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full lg:col-span-2">
+        <mat-label>Descrição</mat-label>
+        <textarea matInput formControlName="description" rows="6" placeholder="Detalhes, riscos, local, prazo..."></textarea>
+        <mat-hint>mín. 10 letras</mat-hint>
+        @if (form.controls.description.touched && form.controls.description.hasError('required')) {
+          <mat-error>A descrição é obrigatória.</mat-error>
+        }
+        @if (form.controls.description.touched && form.controls.description.hasError('minlength')) {
+          <mat-error>Descrição muito curta (mín. 10 letras).</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="lg:col-span-2 flex items-center justify-end gap-3 pt-2">
+        <button
+          mat-stroked-button
+          type="button"
+          class="border-amber-500/30 text-amber-300"
+          (click)="form.reset({ title: '', description: '', difficulty: difficulties[0], reward: 100 })"
+        >
+          Limpar
+        </button>
+
+        <button mat-flat-button color="primary" type="submit" [disabled]="isSaving() || form.pending">
+          <mat-icon>add</mat-icon>
+          @if (isSaving()) { Salvando... } @else { Criar missão }
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
